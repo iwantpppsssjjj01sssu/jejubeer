@@ -362,7 +362,7 @@ ul{ list-style:none; margin:0; padding:0; }
   font-size:18px;
   line-height:1.75;
   color:rgba(0,0,0,.62);
-  font-weight:500;
+  font-weight:400;
   word-break:keep-all;
 }
 
@@ -376,6 +376,7 @@ ul{ list-style:none; margin:0; padding:0; }
   border-bottom:2px solid rgba(0,0,0,.22);
   padding-bottom:8px;
   transition:color .15s ease, border-color .15s ease;
+   margin-top:30px; 
 }
 .section1__more:hover,
 .section1__more:focus-visible{
@@ -988,19 +989,19 @@ ul{ list-style:none; margin:0; padding:0; }
 }
 
 .section4__now{
-  font-size:14px;
-  font-weight:600;
+  font-size:40px;
+  font-weight:500;
   margin-bottom:16px;
 }
 
 .section4__title{
-  font-size:44px;
-  font-weight:800;
+  font-size:56px;
+  font-weight:400;
   margin-bottom:18px;
 }
 
 .section4__title strong{
-  font-weight:900;
+  font-weight:650;
 }
 
 .section4__desc{
