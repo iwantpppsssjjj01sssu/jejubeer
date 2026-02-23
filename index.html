@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
+<meta charset="utf-8">
+ <meta name="description" content="제주맥주 사이트 입니다">
+  <meta name="keywords" content="브랜드, 맥주, 구매하기, 양조장체험, 고객센터">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>제주맥주바보</title>
+<title>제주맥주</title>
 
 <link rel="stylesheet" href="css/reset.css" />
 <link rel="stylesheet" href="css/common.css" />
@@ -35,10 +37,30 @@
         </ul>
       </nav>
 
-      <div class="headerIcons" aria-label="바로가기">
-        <a class="iconBtn" href="#" aria-label="로그인">log</a>
-        <a class="iconBtn" href="#" aria-label="장바구니">bag</a>
-      </div>
+     <div class="headerIcons" aria-label="바로가기">
+
+  <div class="headerLang">
+    <span>LOG</span>
+  </div>
+
+ <div class="headerLang headerLang--dropdown">
+  <button class="langToggle">
+    KR <span class="arrow">▾</span>
+  </button>
+
+  <ul class="langMenu">
+    <li data-lang="kr">KR</li>
+    <li data-lang="en">EN</li>
+  </ul>
+</div>
+
+  <button class="headerMenu" aria-label="메뉴 열기">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+</div>
     </div>
   </div>
 
@@ -95,6 +117,62 @@
     </div>
   </div>
 </header>
+
+<!-- ================= FULL MENU ================= -->
+<div class="fullMenu" id="fullMenu">
+
+  <div class="fullMenu__top">
+    <div class="fullMenu__logo">JEJU BEER</div>
+
+    <div class="fullMenu__right">
+      <div class="fullMenu__lang">KR ▾</div>
+      <button class="fullMenu__close" id="menuClose">✕</button>
+    </div>
+  </div>
+
+  <div class="fullMenu__grid">
+
+    <div class="fullMenu__col">
+      <h3>Brand</h3>
+      <a href="#">제주맥주 이야기</a>
+      <a href="#">왜 제주맥주인가?</a>
+      <a href="#">연혁</a>
+      <a href="#">오시는 길 / 양조장 소개</a>
+    </div>
+
+    <div class="fullMenu__col">
+      <h3>Beer</h3>
+      <a href="#">맥주 소개</a>
+      <a href="#">맥주 한 눈에 보기</a>
+      <a href="#">타입별 추천 맥주</a>
+      <a href="#">리뷰</a>
+    </div>
+
+    <div class="fullMenu__col">
+      <h3>Purchase</h3>
+      <a href="#">베스트/추천상품</a>
+      <a href="#">장바구니</a>
+      <a href="#">B2B 전용구매</a>
+    </div>
+
+    <div class="fullMenu__col">
+      <h3>Brewery Tour</h3>
+      <a href="#">양조장 소개</a>
+      <a href="#">양조장 투어 안내</a>
+      <a href="#">투어 예약</a>
+      <a href="#">체험후기</a>
+    </div>
+
+    <div class="fullMenu__col">
+      <h3>Customer Support</h3>
+      <a href="#">자주 묻는 질문 FAQ</a>
+      <a href="#">고객 상담 안내</a>
+      <a href="#">주문·배송·환불 안내</a>
+      <a href="#">B2B</a>
+    </div>
+
+  </div>
+</div>
 
 
 <section class="hero">
@@ -320,67 +398,116 @@
 <section class="section4">
   <div class="inner">
 
+    <!-- ===== 헤더 ===== -->
     <div class="section4__header">
       <p class="section4__now">Now</p>
-      <h2 class="section4__title">
-        한국 맥주 시장을 <strong>새롭게 선도하다</strong>
-      </h2>
+
+     <h2 class="section4__title">
+  <span class="section4__lightText">한국 맥주 시장을</span>
+  <strong>새롭게 선도하다</strong>
+</h2>
+
       <p class="section4__desc">
-        좋은 맥주를 통해 맥주 미식문화를 선도하는 제주맥주의 생생한 이야기를 만나보세요.
-      </p>
+  좋은 맥주를 통해 맥주 미식문화를 선도하는 
+  <span class="desc-strong">제주맥주의 생생한 이야기를 만나보세요</span>
+</p>
     </div>
 
-    <div class="section4__grid">
+    <!-- ===== 자동 흐르는 영역 ===== -->
+    <div class="section4__marquee">
+      <div class="section4__track">
 
-      <!-- 카드 1 -->
-      <div class="section4__card">
-        <img src="./asset/img/article_1.png" alt="">
-        <div class="section4__overlay">
-          <h3>기사 | 2026, Happy jeju beer</h3>
-          <p>2026년, 제주맥주와 함께 새로운 이야기를 시작합니다.</p>
+        <!-- =========================
+             첫 번째 세트
+        ========================== -->
+
+        <div class="section4__card">
+          <img src="./asset/img/article_1.png" alt="">
+          <div class="section4__overlay">
+            <h3>기사 | 2026, Happy jeju beer</h3>
+            <p>2026년, 제주맥주와 함께 새로운 이야기를 시작합니다.</p>
+          </div>
         </div>
-      </div>
 
-      <!-- 카드 2 -->
-      <div class="section4__card">
-        <img src="./asset/img/article_2.png" alt="">
-        <div class="section4__overlay">
-          <h3>망고의 달콤함 감미, 제주누보 망고</h3>
-          <p>제주 누보 망고의 상큼함과 달콤함을 담았습니다.</p>
+        <div class="section4__card">
+          <img src="./asset/img/article_2.png" alt="">
+          <div class="section4__overlay">
+            <h3>망고의 달콤함 감미, 제주누보 망고</h3>
+            <p>제주 누보 망고의 상큼함과 달콤함을 담았습니다.</p>
+          </div>
         </div>
-      </div>
 
-      <!-- 중앙 강조 카드 -->
-      <div class="section4__card section4__card--featured">
-        <img src="./asset/img/article_3.jpg" alt="">
-        <div class="section4__overlay section4__overlay--light">
-          <h3>기사 | 제주에서 태어난 글로벌 크래프트 맥주</h3>
-          <p>
-            오감을 자극하는 제주맥주 현장, 제주에서 시작된 글로벌 크래프트 이야기.
-          </p>
-          <button class="section4__btn">자세히보기</button>
+        <div class="section4__card">
+          <img src="./asset/img/article_3.png" alt="">
+          <div class="section4__overlay">
+            <h3>기사 | 제주에서 태어난 글로벌 크래프트 맥주</h3>
+            <p>오감을 자극하는 제주맥주 현장 이야기.</p>
+          </div>
         </div>
-      </div>
 
-      <!-- 카드 4 -->
-      <div class="section4__card">
-        <img src="./asset/img/article_4.png" alt="">
-        <div class="section4__overlay">
-          <h3>공무원 관광객, 제주누보</h3>
-          <p>2026년, 제주누보와 함께 새로운 여행을 시작하세요.</p>
+        <div class="section4__card">
+          <img src="./asset/img/article_4.png" alt="">
+          <div class="section4__overlay">
+            <h3>공무원 관광객, 제주누보</h3>
+            <p>제주누보와 함께 새로운 여행을 시작하세요.</p>
+          </div>
         </div>
-      </div>
 
-      <!-- 카드 5 -->
-      <div class="section4__card">
-        <img src="./asset/img/article_5.p" alt="">
-        <div class="section4__overlay">
-          <h3>기사 | 제주맥주 양조장</h3>
-          <p>제주 양조장에서 탄생한 특별한 크래프트 맥주 이야기.</p>
+        <div class="section4__card">
+          <img src="./asset/img/article_5.png" alt="">
+          <div class="section4__overlay">
+            <h3>기사 | 제주맥주 양조장</h3>
+            <p>제주 양조장에서 탄생한 특별한 크래프트 맥주 이야기.</p>
+          </div>
         </div>
-      </div>
 
+        <!-- =========================
+             두 번째 세트 (무한 루프용 복제)
+        ========================== -->
+
+        <div class="section4__card">
+          <img src="./asset/img/article_6.png" alt="">
+          <div class="section4__overlay">
+            <h3>기사 | 2026, Happy jeju beer</h3>
+            <p>2026년, 제주맥주와 함께 새로운 이야기를 시작합니다.</p>
+          </div>
+        </div>
+
+        <div class="section4__card">
+          <img src="./asset/img/article_7.png" alt="">
+          <div class="section4__overlay">
+            <h3>망고의 달콤함 감미, 제주누보 망고</h3>
+            <p>제주 누보 망고의 상큼함과 달콤함을 담았습니다.</p>
+          </div>
+        </div>
+
+        <div class="section4__card">
+          <img src="./asset/img/article_8.png" alt="">
+          <div class="section4__overlay">
+            <h3>기사 | 제주에서 태어난 글로벌 크래프트 맥주</h3>
+            <p>오감을 자극하는 제주맥주 현장 이야기.</p>
+          </div>
+        </div>
+
+        <div class="section4__card">
+          <img src="./asset/img/article_9.png" alt="">
+          <div class="section4__overlay">
+            <h3>공무원 관광객, 제주누보</h3>
+            <p>제주누보와 함께 새로운 여행을 시작하세요.</p>
+          </div>
+        </div>
+
+        <div class="section4__card">
+          <img src="./asset/img/article_10.png" alt="">
+          <div class="section4__overlay">
+            <h3>기사 | 제주맥주 양조장</h3>
+            <p>제주 양조장에서 탄생한 특별한 크래프트 맥주 이야기.</p>
+          </div>
+        </div>
+
+      </div>
     </div>
+
   </div>
 </section>
 

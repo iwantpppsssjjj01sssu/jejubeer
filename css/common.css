@@ -136,8 +136,93 @@ ul{ list-style:none; margin:0; padding:0; }
   display:flex;
   align-items:center;
   justify-content:flex-end;
-  gap:10px;
+  gap:24px;
 }
+/* LOG / BAG */
+.headerLang{
+  position:relative;
+  font-size:16px;
+  font-weight:600;
+}
+
+/* 버튼 */
+.langToggle{
+  background:none;
+  border:0;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* 화살표 */
+.langToggle .arrow{
+  font-size:12px;
+  transition:transform .3s ease;
+}
+
+/* 메뉴 */
+.langMenu{
+  position:absolute;
+  top:32px;
+  left:0;
+  width:80px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
+  overflow:hidden;
+
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:all .25s ease;
+}
+
+.langMenu li{
+  padding:12px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:600;
+  transition:background .2s ease;
+}
+
+.langMenu li:hover{
+  background:#f3f3f3;
+}
+
+/* 열렸을 때 */
+.headerLang.active .langMenu{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+.headerLang.active .arrow{
+  transform:rotate(180deg);
+}
+
+/* 햄버거 */
+.headerMenu{
+  width:26px;
+  height:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:none;
+  border:0;
+  cursor:pointer;
+  padding:0;
+}
+
+.headerMenu span{
+  display:block;
+  height:2px;
+  background:#111;
+  border-radius:2px;
+}
+
 .iconBtn{
   width:34px; height:34px;
   border-radius:999px;
@@ -968,143 +1053,212 @@ ul{ list-style:none; margin:0; padding:0; }
 }
 /* (네가 실제 레이아웃 쓰는 코드가 따로 있으면, 여긴 네 기존 section3 CSS로 대체해도 됨) */
 
-/* =========================
-   Section4 (Story Carousel)
-========================= */
 /* ==================================================
-   SECTION4 (Story Carousel Style)
+   SECTION4 – 완전 최종 버전
+   ✔ 무한 자동 슬라이드
+   ✔ hover 시 멈춤
+   ✔ 스크롤바 숨김
+   ✔ 카드 hover 확대
+   ✔ 오버레이 통일
 ================================================== */
 
 .section4{
   background:var(--accent);
   padding:220px 0 180px;
-  position:relative;
   overflow:hidden;
-  color:#000;
+}
+
+/* ================= HEADER ================= */
+
+.section4__lightText{
+  font-weight:400;   /* 300~500 사이에서 선택 가능 */
 }
 
 .section4__header{
   text-align:center;
   margin-bottom:80px;
-}
-
-.section4__now{
-  font-size:40px;
-  font-weight:500;
-  margin-bottom:16px;
-}
-
-.section4__title{
-  font-size:56px;
-  font-weight:400;
-  margin-bottom:18px;
-}
-
-.section4__title strong{
-  font-weight:650;
-}
-
-.section4__desc{
-  font-size:16px;
-  opacity:.75;
-}
-
-/* 카드 영역 */
-.section4__grid{
-  display:grid;
-  grid-template-columns:repeat(5, minmax(0,1fr));
-  gap:22px;
+  display:flex;
+  flex-direction:column;
   align-items:center;
 }
 
-/* 기본 카드 */
-.section4__card{
-  position:relative;
-  border-radius:20px;
-  overflow:hidden;
-  height:360px;
-  box-shadow:0 20px 40px rgba(0,0,0,.15);
-  transform:scale(.95);
-  transition:all .3s ease;
+.section4__now{
+  font-size:50px;   /* Since 2015와 동일 */
+  font-weight:600;  /* 굵기도 동일 */
+  line-height:1;
+  margin:0;
+   margin-bottom:25px;
 }
 
+.section4__title{
+  font-size:70px;   /* section3__title과 동일 */
+  font-weight:600;  /* 타입별 추천맥주와 동일 두께 */
+  line-height:1.05;
+  margin:0;
+  margin-bottom:10px;
+}
+
+.section4__title strong{
+  font-weight:600;
+}
+
+.section4__desc{
+  font-size:25px;
+  opacity:.85;
+  line-height:1.6;
+    color:#005E5B;
+  margin-bottom:12px;
+   font-weight:400;
+}
+
+.desc-strong{
+  font-weight:600;   /* 600 추천 */
+}
+
+
+/* ================= MARQUEE WRAPPER ================= */
+
+.section4__marquee{
+   width:100vw;
+  position:relative;
+  overflow:hidden;
+  cursor:grab;
+   margin-left:calc(50% - 50vw);
+
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+
+.section4__marquee::-webkit-scrollbar{
+  display:none;
+}
+
+.section4__marquee:active{
+  cursor:grabbing;
+}
+
+
+/* ================= TRACK ================= */
+
+.section4__track{
+  display:flex;
+  gap:40px;
+  width:max-content;
+  animation: marquee 22s linear infinite;
+}
+
+/* hover하면 자동 멈춤 */
+.section4__marquee:hover .section4__track{
+  animation-play-state: paused;
+}
+
+/* 무한 루프 */
+@keyframes marquee{
+  0%   { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+
+
+/* ================= CARD ================= */
+
+.section4__card{
+  flex:0 0 300px;
+  height:360px;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+
+/* 이미지 */
 .section4__card img{
   width:100%;
   height:100%;
   object-fit:cover;
   display:block;
+  transition:transform .4s ease;
 }
 
-/* 어두운 오버레이 */
+/* hover 확대 */
+.section4__card:hover{
+  transform:scale(1.08);
+  box-shadow:0 35px 70px rgba(0,0,0,.25);
+  z-index:5;
+}
+
+.section4__card:hover img{
+  transform:scale(1.06);
+}
+
+
+/* ================= OVERLAY ================= */
+
 .section4__overlay{
   position:absolute;
   left:0;
   right:0;
   bottom:0;
+  height:130px;
   padding:20px;
-  background:rgba(0, 94, 91, 0.85);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+
+  background:rgba(0,94,91,.85);
   color:#fff;
 }
 
 .section4__overlay h3{
   font-size:14px;
   font-weight:800;
-  margin-bottom:8px;
+  margin:0 0 8px 0;
 }
 
 .section4__overlay p{
   font-size:12px;
   line-height:1.5;
+  margin:0;
   opacity:.85;
 }
 
-/* 중앙 강조 카드 */
+/* featured 카드도 동일하게 */
 .section4__card--featured{
-  transform:scale(1.08);
-  z-index:3;
+  transform:none;
 }
 
 .section4__overlay--light{
-  background:#fff;
-  color:#111;
+  background:rgba(0,94,91,.85);
+  color:#fff;
 }
 
-.section4__overlay--light p{
-  opacity:.7;
-}
 
-.section4__btn{
-  margin-top:14px;
-  width:100%;
-  height:36px;
-  border-radius:999px;
-  border:0;
-  background:#e5e5e5;
-  font-weight:700;
-  cursor:pointer;
-}
+/* ================= RESPONSIVE ================= */
 
-/* hover 효과 */
-.section4__card:hover{
-  transform:scale(1);
-}
-
-.section4__card--featured:hover{
-  transform:scale(1.12);
-}
-
-/* Responsive */
 @media (max-width:1100px){
-  .section4__grid{
-    grid-template-columns:repeat(3, minmax(0,1fr));
+  .section4__card{
+    flex:0 0 260px;
+    height:320px;
   }
 }
 
 @media (max-width:760px){
-  .section4__grid{
-    grid-template-columns:1fr;
+
+  .section4{
+    padding:120px 0;
   }
+
+  .section4__now{
+    font-size:28px;
+  }
+
+  .section4__title{
+    font-size:28px;
+  }
+
   .section4__card{
+    flex:0 0 240px;
     height:300px;
   }
 }
@@ -1258,4 +1412,86 @@ ul{ list-style:none; margin:0; padding:0; }
 }
 .section1__row.is-visible .introCard:nth-child(3) {
   transition-delay: .6s;
+}
+
+/* ==================================================
+   FULL SCREEN MENU
+================================================== */
+
+.fullMenu{
+  position:fixed;
+  inset:0;
+  background:#f6f6f6;
+  z-index:2000;
+
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s ease;
+}
+
+.fullMenu.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* 상단 */
+.fullMenu__top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:40px 60px;
+}
+
+.fullMenu__logo{
+  font-size:28px;
+  font-weight:800;
+}
+
+.fullMenu__right{
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+
+.fullMenu__lang{
+  font-weight:600;
+  cursor:pointer;
+}
+
+.fullMenu__close{
+  background:none;
+  border:0;
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* 그리드 */
+.fullMenu__grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:40px;
+  padding:60px;
+}
+
+.fullMenu__col{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.fullMenu__col h3{
+  font-size:20px;
+  margin-bottom:20px;
+}
+
+.fullMenu__col a{
+  display:block;
+  margin-bottom:12px;
+  color:#333;
+  transition:color .2s ease;
+}
+
+.fullMenu__col a:hover{
+  color:var(--accent);
 }

@@ -205,3 +205,106 @@
   reveals.forEach(el => observer.observe(el));
 
 })();
+
+/* ===============================
+   Section4 Drag Scroll
+=============================== */
+
+(() => {
+  const marquee = document.querySelector(".section4__marquee");
+  if (!marquee) return;
+
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+
+  marquee.addEventListener("mousedown", (e) => {
+    isDown = true;
+    marquee.classList.add("dragging");
+    startX = e.pageX - marquee.offsetLeft;
+    scrollLeft = marquee.scrollLeft;
+  });
+
+  marquee.addEventListener("mouseleave", () => {
+    isDown = false;
+  });
+
+  marquee.addEventListener("mouseup", () => {
+    isDown = false;
+  });
+
+  marquee.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - marquee.offsetLeft;
+    const walk = (x - startX) * 1.5; // 스크롤 민감도
+    marquee.scrollLeft = scrollLeft - walk;
+  });
+})();
+/* ===============================
+   Section4 Infinite Loop Fix
+=============================== */
+(() => {
+  const track = document.querySelector(".section4__track");
+  if (!track) return;
+
+  // 카드 한 세트 복제
+  const cards = [...track.children];
+
+  cards.forEach(card => {
+    const clone = card.cloneNode(true);
+    track.appendChild(clone);
+  });
+})();
+/* ===============================
+   Language Dropdown
+=============================== */
+
+(() => {
+  const lang = document.querySelector(".headerLang--dropdown");
+  if (!lang) return;
+
+  const toggle = lang.querySelector(".langToggle");
+  const menu = lang.querySelector(".langMenu");
+
+  toggle.addEventListener("click", () => {
+    lang.classList.toggle("active");
+  });
+
+  menu.querySelectorAll("li").forEach(item => {
+    item.addEventListener("click", () => {
+      toggle.innerHTML = item.dataset.lang.toUpperCase() + ' <span class="arrow">▾</span>';
+      lang.classList.remove("active");
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!lang.contains(e.target)) {
+      lang.classList.remove("active");
+    }
+  });
+})();
+
+/* ===============================
+   Full Menu Toggle
+=============================== */
+
+(() => {
+
+  const menu = document.getElementById("fullMenu");
+  const openBtn = document.querySelector(".headerMenu");
+  const closeBtn = document.getElementById("menuClose");
+
+  if(!menu || !openBtn || !closeBtn) return;
+
+  openBtn.addEventListener("click", () => {
+    menu.classList.add("active");
+    document.body.style.overflow = "hidden";
+  });
+
+  closeBtn.addEventListener("click", () => {
+    menu.classList.remove("active");
+    document.body.style.overflow = "";
+  });
+
+})();
