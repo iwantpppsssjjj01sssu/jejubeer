@@ -1,0 +1,92 @@
+/* header_media.css
+   - 지금 헤더(gnbList/megaGrid/jejuCol 구조)에 맞춘 반응형
+   - 모바일에서는 메가패널을 안 쓰고(간단히), 상단 메뉴를 가로 스크롤 탭 형태로 유지
+   - “노란 기둥 정렬”은 데스크톱 전용(고정 폭 레일)이라, 모바일에서는 자연스럽게 풀어줌
+*/
+
+/* ===== Tablet ===== */
+@media (max-width: 980px) {
+    :root {
+        --side-width: 160px;
+        /* 로고/아이콘 폭 조금 줄이기 */
+        --col-width: 132px;
+        /* 탭 폭 살짝 축소(원하면 조절) */
+    }
+
+    .brandLogo {
+        font-size: 22px;
+    }
+
+    .gnbLink {
+        font-size: 14px;
+    }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 760px) {
+    :root {
+        --side-width: 120px;
+        --col-width: auto;
+        /* 모바일에선 고정폭 레일 해제 */
+    }
+
+    .headerRow {
+        height: 72px;
+        gap: 10px;
+    }
+
+    .brandLogo {
+        font-size: 18px;
+    }
+
+    .brandTag {
+        display: none;
+    }
+
+    /* 우측 아이콘 조금 작게 */
+    .iconBtn {
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
+    }
+
+    /* ✅ 모바일: gnb를 가로 스크롤 탭으로 */
+    .gnb {
+        width: auto;
+        /* 레일 해제 */
+        flex: 1;
+        justify-content: flex-start;
+        /* 왼쪽부터 */
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .gnb::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gnbList {
+        gap: 8px;
+        padding: 0 6px;
+        width: max-content;
+    }
+
+    .gnbLink {
+        width: auto;
+        height: 72px;
+        padding: 0 12px;
+        white-space: nowrap;
+        border-radius: 999px;
+    }
+
+    .gnbItem.isActive .gnbLink {
+        border-radius: 999px;
+        /* 모바일은 pill이 보기 좋음 */
+    }
+
+    /* ✅ 모바일에서는 메가패널 숨김(hover UX 없으니까) */
+    .megaPanel {
+        display: none;
+    }
+}
