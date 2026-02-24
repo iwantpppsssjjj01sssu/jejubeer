@@ -113,25 +113,35 @@
 
 
 /* ===============================
-   Section2 Tabs
+   Section2 Tabs (Item Toggle)
 =============================== */
 (() => {
 
-    const tabsWrap = document.querySelector(".section2__tabs");
-    if (!tabsWrap) return;
+  const tabs = document.querySelectorAll(".section2__tab");
+  const items = document.querySelectorAll(".section2__item");
 
-    const tabs = [...tabsWrap.querySelectorAll(".section2__tab")];
+  if (!tabs.length || !items.length) return;
 
-    tabs.forEach(btn => {
-        btn.addEventListener("click", () => {
-            tabs.forEach(b => {
-                b.classList.remove("is-active");
-                b.setAttribute("aria-selected", "false");
-            });
-            btn.classList.add("is-active");
-            btn.setAttribute("aria-selected", "true");
-        });
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+
+      // 버튼 active 처리
+      tabs.forEach(t => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+
+      const type = tab.textContent.trim();
+
+      // 콘텐츠 전환
+      items.forEach(item => {
+        item.classList.remove("is-active");
+
+        if (item.dataset.type === type) {
+          item.classList.add("is-active");
+        }
+      });
+
     });
+  });
 
 })();
 
@@ -161,7 +171,7 @@
 =============================== */
 (() => {
 
-    const wishBtns = document.querySelectorAll(".sannection3__wish");
+    const wishBtns = document.querySelectorAll(".section3__wish");
     if (!wishBtns.length) return;
 
     wishBtns.forEach(btn => {
@@ -256,34 +266,7 @@
     track.appendChild(clone);
   });
 })();
-/* ===============================
-   Language Dropdown
-=============================== */
 
-(() => {
-  const lang = document.querySelector(".headerLang--dropdown");
-  if (!lang) return;
-
-  const toggle = lang.querySelector(".langToggle");
-  const menu = lang.querySelector(".langMenu");
-
-  toggle.addEventListener("click", () => {
-    lang.classList.toggle("active");
-  });
-
-  menu.querySelectorAll("li").forEach(item => {
-    item.addEventListener("click", () => {
-      toggle.innerHTML = item.dataset.lang.toUpperCase() + ' <span class="arrow">▾</span>';
-      lang.classList.remove("active");
-    });
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!lang.contains(e.target)) {
-      lang.classList.remove("active");
-    }
-  });
-})();
 
 /* ===============================
    Full Menu Toggle
@@ -308,3 +291,31 @@
   });
 
 })();
+
+/* ===============================
+   Section1 Scroll Reveal
+=============================== */
+(() => {
+
+  const items = document.querySelectorAll('.section1 .reveal-item');
+  if(!items.length) return;
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+      }
+    });
+  },{
+    threshold:.2
+  });
+
+  items.forEach(el=>observer.observe(el));
+
+})();
+const langBox = document.getElementById("langBox");
+const langBtn = langBox.querySelector(".langToggle");
+
+langBtn.addEventListener("click", () => {
+  langBox.classList.toggle("active");
+});

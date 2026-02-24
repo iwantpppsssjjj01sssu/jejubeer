@@ -90,3 +90,20 @@
         display: none;
     }
 }
+/* =========================
+   HERO 등장 애니메이션
+========================= */
+
+.hero-animate{
+  opacity:0;
+  transform:translateY(60px);
+  animation: heroFadeUp 1.2s cubic-bezier(.22,1,.36,1) forwards;
+  animation-delay: 1.2s;   /* 🔥 영상 먼저 보여주고 1.2초 후 등장 */
+}
+
+@keyframes heroFadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
