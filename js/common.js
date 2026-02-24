@@ -313,9 +313,32 @@
   items.forEach(el=>observer.observe(el));
 
 })();
+
 const langBox = document.getElementById("langBox");
 const langBtn = langBox.querySelector(".langToggle");
 
 langBtn.addEventListener("click", () => {
   langBox.classList.toggle("active");
 });
+
+/* ===============================
+   Login Dropdown
+=============================== */
+(() => {
+
+  const loginBox = document.getElementById("loginBox");
+  if (!loginBox) return;
+
+  const loginBtn = loginBox.querySelector(".loginToggle");
+
+  loginBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    loginBox.classList.toggle("active");
+  });
+
+  // 바깥 클릭하면 닫힘
+  document.addEventListener("click", () => {
+    loginBox.classList.remove("active");
+  });
+
+})();

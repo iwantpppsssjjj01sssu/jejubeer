@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 🔥 여기 추가 -->
+<link rel="icon" type="image/png" href="./asset/img/icon1.png">
+
  <meta name="description" content="제주맥주 사이트 입니다">
   <meta name="keywords" content="브랜드, 맥주, 구매하기, 양조장체험, 고객센터">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,37 +43,39 @@
         </ul>
       </nav>
 
-      <!-- 오른쪽 아이콘 영역 -->
-      <div class="headerIcons" aria-label="바로가기">
+<div class="headerIcons" aria-label="바로가기">
 
-        <!-- 언어 선택 -->
-        <div class="headerLang" id="langBox">
-          <button class="langToggle">
-            KR <span class="arrow">▾</span>
-          </button>
-
-          <ul class="langMenu">
-            <li data-lang="kr">KR</li>
-            <li data-lang="en">EN</li>
-          </ul>
-        </div>
-
-        <!-- 로그인 -->
-        <div class="headerLang">
-          LOG
-        </div>
-
-        <!-- 햄버거 -->
-        <button class="headerMenu" aria-label="메뉴 열기">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-      </div>
-
-    </div>
+  <!-- 언어 -->
+  <div class="headerLang" id="langBox">
+    <button class="langToggle">
+      KR <span class="arrow">▾</span>
+    </button>
+    <ul class="langMenu">
+      <li>KR</li>
+      <li>EN</li>
+    </ul>
   </div>
+
+  <!-- 로그인 -->
+  <div class="headerLogin" id="loginBox">
+    <button class="loginToggle">
+      LOG <span class="arrow">▾</span>
+    </button>
+    <ul class="loginMenu">
+      <li><a href="#">로그인</a></li>
+      <li><a href="#">회원가입</a></li>
+      <li><a href="#">마이페이지</a></li>
+    </ul>
+  </div>
+
+  <!-- 햄버거 -->
+  <button class="headerMenu" aria-label="메뉴 열기">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+</div>
 
   <!-- 메가패널 -->
   <div class="megaPanel" data-panel aria-hidden="true">

@@ -540,18 +540,7 @@ ul{ list-style:none; margin:0; padding:0; }
     transform .25s ease;
 }
 
-/* 🔥 민트 반투명 오버레이 */
-.minicard::before{
-  content:"";
-  position:absolute;
-  inset:0;
 
-  background:rgba(18,207,201,.45); /* 적당히 강한 덮기 */
-
-  border-radius:20px;
-  z-index:3;          /* 🔥 이미지보다 위 */
-  transition:opacity .25s ease;
-}
 
 .minicard__thumb,
 .minicard__title{
@@ -572,10 +561,7 @@ ul{ list-style:none; margin:0; padding:0; }
   box-shadow:0 20px 40px rgba(0,0,0,.12);
 }
 
-/* 🔥 hover 시 민트 사라짐 */
-.minicard:hover::before{
-  opacity:0;
-}
+
 
 /* 이미지 */
 .minicard__thumb{
@@ -774,13 +760,16 @@ ul{ list-style:none; margin:0; padding:0; }
   display:block;
 }
 .section2__item[data-type="맥주"] img{
-  transform: scale(2);
+  transform: scale(2) translateY(20px);
 }
 .section2__item[data-type="맥주"] .section2__can{
   margin-bottom:120px;   /* 원하는 값 */
 }
 
-.section2__item[data-type="푸드"] img,
+/* 🔥 푸드만 조금 더 크게 */
+.section2__item[data-type="푸드"] img{
+  transform: scale(1.8);
+}
 .section2__item[data-type="굿즈"] img,
 .section2__item[data-type="세트"] img{
   transform: scale(1.5);
@@ -848,11 +837,11 @@ ul{ list-style:none; margin:0; padding:0; }
 
 /* Tabs */
 .section2__tabs{
-  margin-top:100px;
+  margin-top:20px;
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:50px;
+  gap:40px;
   width:100%;              /* 🔥 추가 */
 }
 
@@ -1443,10 +1432,10 @@ ul{ list-style:none; margin:0; padding:0; }
 }
 .footer__link{
   display:block;
-  font-size:12px;
-  color:rgba(255,255,255,.55);
-  margin:10px 0;
-  line-height:1.45;
+  font-size:14px;   /* 12px → 14px */
+  color:rgba(255,255,255,.65); /* 살짝 더 선명하게 (선택) */
+  margin:12px 0;    /* 줄간격도 살짝 늘리면 더 예쁨 */
+  line-height:1.6;
   transition:color .15s ease;
 }
 
@@ -1692,6 +1681,13 @@ text-decoration: none;
 .hero{
   position:relative;
 }
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.25); /* ← 여기 숫자 조절 */
+  z-index:1;
+}
 
 .hero__overlay{
   position:absolute;
@@ -1813,4 +1809,73 @@ text-decoration: none;
 .hero-animate{
   animation: heroFadeUpSmooth 3.2s cubic-bezier(.22,1,.36,1) forwards;
   animation-delay: 4.2s;   /* 🔥 영상 충분히 보여주고 등장 */
+}
+/* =========================
+   LOGIN DROPDOWN
+========================= */
+
+.headerLogin{
+  position:relative;
+  font-size:16px;
+  font-weight:600;
+}
+
+.loginToggle{
+  background:none;
+  border:0;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.loginToggle .arrow{
+  font-size:12px;
+  transition:transform .3s ease;
+}
+
+/* 드롭다운 박스 */
+.loginMenu{
+  position:absolute;
+  top:40px;
+  left:50%;
+  transform:translateX(-50%) translateY(10px);
+
+  width:150px;
+  background:#f5f5f5;
+  border-radius:12px;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
+  padding:18px 0;
+
+  opacity:0;
+  pointer-events:none;
+  transition:.25s ease;
+}
+
+.loginMenu li{
+  padding:12px 0;
+  text-align:center;
+}
+
+.loginMenu li a{
+  color:#333;
+  font-weight:500;
+  display:block;
+}
+
+.loginMenu li:hover{
+  background:#e9e9e9;
+}
+
+/* 열림 상태 */
+.headerLogin.active .loginMenu{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+  pointer-events:auto;
+}
+
+.headerLogin.active .arrow{
+  transform:rotate(180deg);
 }
