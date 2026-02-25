@@ -1022,20 +1022,24 @@ ul{ list-style:none; margin:0; padding:0; }
 /* Wish */
 .section3__wish{
   position:absolute;
-  top:12px;
-  right:12px;
-  width:30px;
+  top:-4px;          /* 🔥 더 위로 */
+  right:4px;         /* 🔥 더 오른쪽으로 */
+
+  width:30px;        /* 원형 유지 */
   height:30px;
   border-radius:999px;
+
   border:0;
   background:rgba(255,255,255,.80);
   cursor:pointer;
   font-size:16px;
   color:rgba(0,0,0,.55);
+    z-index:10;
 }
 
 .section3__wish.is-liked{
   color:#e53935;
+    background:#fff; 
 }
 
 /* Thumb */
@@ -1094,6 +1098,7 @@ ul{ list-style:none; margin:0; padding:0; }
   font-size:14px;
   font-weight:350;
   color:#888;
+  line-height:1.3;
 }
 /* =====================================
    Section3 세로 그룹 박스
@@ -1685,8 +1690,9 @@ text-decoration: none;
   content:"";
   position:absolute;
   inset:0;
-  background:rgba(0,0,0,.25); /* ← 여기 숫자 조절 */
+  background:rgba(0,0,0,.37); /* ← 여기 숫자 조절 */
   z-index:1;
+  pointer-events:none;   /* 추가 */
 }
 
 .hero__overlay{
@@ -1757,12 +1763,37 @@ text-decoration: none;
   border-radius:40px;
   font-weight:600;
   font-size:17px;
-  transition:.25s ease;
+  transition:all .25s ease;
+  border:2px solid #fff;
 }
 
+/* 기본 흰 버튼 */
+/* 기본 상태 */
 .hero__btn.primary{
   background:#fff;
-  color:#000;
+  color:var(--accent);
+  border-color:#fff;
+}
+
+/* 기본 outline 버튼 */
+.hero__btn.ghost{
+  background:transparent;
+  color:#fff;
+  border-color:#fff;
+}
+
+/* 🔥 활성화 상태 */
+.hero__btn.is-active{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+
+/* 🔥 비활성 primary (배경 제거) */
+.hero__btn.is-outline{
+  background:transparent;
+  color:#fff;
+  border:1px solid #fff;
 }
 
 .hero__btn.primary:hover{

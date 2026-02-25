@@ -167,27 +167,19 @@
 
 
 /* ===============================
-   Wishlist Toggle
+   Wishlist Toggle (완전 안정 버전)
 =============================== */
-(() => {
+document.addEventListener("click", function(e){
 
-    const wishBtns = document.querySelectorAll(".section3__wish");
-    if (!wishBtns.length) return;
+  const btn = e.target.closest(".section3__wish");
+  if(!btn) return;
 
-    wishBtns.forEach(btn => {
+  const liked = btn.classList.toggle("is-liked");
 
-        btn.textContent = "♡";
-        btn.setAttribute("aria-pressed", "false");
+  btn.innerHTML = liked ? "♥" : "♡";
+  btn.setAttribute("aria-pressed", liked ? "true" : "false");
 
-        btn.addEventListener("click", () => {
-            const liked = btn.classList.toggle("is-liked");
-            btn.textContent = liked ? "♥" : "♡";
-            btn.setAttribute("aria-pressed", liked ? "true" : "false");
-        });
-
-    });
-
-})();
+});
 
 
 /* ===============================
@@ -339,6 +331,38 @@ langBtn.addEventListener("click", () => {
   // 바깥 클릭하면 닫힘
   document.addEventListener("click", () => {
     loginBox.classList.remove("active");
+  });
+
+})();
+
+/* ===============================
+   Hero Button Toggle
+=============================== */
+(() => {
+
+  const btns = document.querySelectorAll(".hero__btn");
+  if(!btns.length) return;
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      btns.forEach(b => {
+        b.classList.remove("is-active");
+        b.classList.remove("is-outline");
+      });
+
+      // 클릭한 버튼 활성화
+      btn.classList.add("is-active");
+
+      // 나머지 버튼 outline 상태
+      btns.forEach(b => {
+        if(b !== btn){
+          b.classList.add("is-outline");
+        }
+      });
+
+    });
   });
 
 })();
